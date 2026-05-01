@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybernetics IT | Premium Digital Agency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           VARIABLES & RESET
+           ========================================= */
+        :root {
+            --bg-page: #F8F9FB; 
+            --bg-white: #FFFFFF;
+            --text-dark: #09090B;
+            --text-gray: #52525B;
+            --accent-blue: #2563EB;
+            --accent-light: #EFF6FF;
+            --border-light: #E4E4E7;
+            --font-main: 'Inter', sans-serif;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            font-family: var(--font-main);
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .bg-grid {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+            background-size: 30px 30px;
+            background-image: radial-gradient(circle, #D4D4D8 1px, transparent 1px);
+            opacity: 0.5;
+        }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 5%; }
+        section { padding: 8rem 0; }
+
+        h1 { font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 1.5rem; }
+        h2 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+        p { font-size: 1.15rem; color: var(--text-gray); line-height: 1.6; max-width: 600px; }
+        .text-accent { color: var(--accent-blue); }
+
+        .tag {
+            display: inline-block; padding: 0.4rem 1rem; background: var(--accent-light); color: var(--accent-blue);
+            border-radius: 100px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; padding: 1rem 2.2rem; font-size: 1.05rem; font-weight: 500;
+            text-decoration: none; border-radius: 100px; transition: all 0.3s ease; cursor: pointer;
+        }
+        .btn-primary { background: var(--text-dark); color: var(--bg-white); border: 1px solid var(--text-dark); }
+        .btn-primary:hover { background: var(--accent-blue); border-color: var(--accent-blue); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2); }
+
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 1.5rem 5%; z-index: 100; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(248, 249, 251, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-light);
+        }
+        .logo { font-size: 1.25rem; font-weight: 700; color: var(--text-dark); text-decoration: none; }
+
+        /* HERO */
+        .hero { min-height: 95vh; display: flex; align-items: center; padding-top: 5rem; }
+        .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+        .hero-images { position: relative; height: 550px; width: 100%; }
+        .img-main { position: absolute; top: 0; right: 0; width: 85%; height: 80%; border-radius: 24px; object-fit: cover; box-shadow: 0 20px 40px rgba(0,0,0,0.08); z-index: 1; }
+        .img-secondary { position: absolute; bottom: 0; left: 0; width: 60%; height: 50%; border-radius: 20px; object-fit: cover; border: 8px solid var(--bg-page); box-shadow: 0 20px 40px rgba(0,0,0,0.08); z-index: 2; }
+        .floating-badge {
+            position: absolute; top: 15%; left: -5%; z-index: 3; background: var(--bg-white); padding: 1rem 1.5rem; border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 10px; animation: float 6s infinite ease-in-out;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* MARQUEE */
+        .marquee { background: var(--text-dark); color: var(--bg-white); padding: 1.5rem 0; overflow: hidden; display: flex; white-space: nowrap; }
+        .marquee-content { display: flex; gap: 3rem; animation: scrollText 20s linear infinite; font-size: 1.2rem; text-transform: uppercase; font-weight: 500; letter-spacing: 0.1em; }
+        @keyframes scrollText { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .marquee-star { color: var(--accent-blue); }
+
+        /* AUTHORITY */
+        .authority { background: var(--bg-white); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+        .auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .auth-img { width: 100%; height: 600px; object-fit: cover; border-radius: 24px; }
+
+        /* =========================================
+           CAPABILITIES / SERVICES (NEW HIGH-END LIST)
+           ========================================= */
+        .capabilities { padding: 8rem 0; }
+        .cap-header { margin-bottom: 5rem; text-align: center; }
+        .cap-header p { margin: 0 auto; }
+        
+        .pillar-block { 
+            background: var(--bg-white); 
+            border: 1px solid var(--border-light); 
+            border-radius: 32px; 
+            padding: 4rem; 
+            margin-bottom: 4rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+        }
+
+        .pillar-title {
+            display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem;
+            padding-bottom: 2rem; border-bottom: 1px solid var(--border-light);
+        }
+        .pillar-title h3 { font-size: 2.5rem; font-weight: 600; letter-spacing: -0.02em; }
+        .pillar-icon { width: 48px; height: 48px; background: var(--accent-light); color: var(--accent-blue); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+
+        .service-list-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem 2rem;
+        }
+
+        .service-category h4 {
+            font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem; color: var(--text-dark);
+        }
+
+        .service-category ul { list-style: none; }
+        .service-category li {
+            font-size: 1.05rem; color: var(--text-gray); margin-bottom: 0.6rem;
+            display: flex; align-items: flex-start; gap: 0.5rem;
+        }
+        .service-category li::before {
+            content: '→'; color: var(--accent-blue); font-weight: bold; opacity: 0.5;
+        }
+
+        /* AGENCY PITCH */
+        .pitch-container { background: var(--bg-white); border-radius: 32px; padding: 5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.03); border: 1px solid var(--border-light); margin-top: 4rem; }
+        .pitch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+        .pitch-bullets { display: grid; gap: 2rem; }
+        .pitch-item { display: flex; gap: 1.5rem; }
+        .pitch-icon { width: 40px; height: 40px; background: var(--accent-light); color: var(--accent-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+        .pitch-item h4 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+
+        /* FOOTER */
+        .footer { background: var(--text-dark); color: var(--bg-white); text-align: center; padding: 8rem 5% 4rem 5%; }
+        .footer h2 { color: var(--bg-white); font-size: clamp(3rem, 6vw, 6rem); margin-bottom: 2rem; }
+        .footer p { color: #A1A1AA; margin: 0 auto 3rem auto; }
+        .footer .btn-primary { background: var(--bg-white); color: var(--text-dark); border-color: var(--bg-white); }
+        .footer .btn-primary:hover { background: var(--accent-blue); color: white; border-color: var(--accent-blue); }
+
+        /* ANIMATIONS */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s var(--ease-out); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .hero-grid, .auth-grid, .pitch-grid { grid-template-columns: 1fr; }
+            .hero-images { height: 400px; margin-top: 3rem; }
+            .pillar-block, .pitch-container { padding: 3rem 2rem; }
+            .img-main { width: 90%; } .img-secondary { width: 70%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+
+    <nav>
+        <a href="#" class="logo">Cybernetics IT</a>
+        <a href="#contact" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Start a Project</a>
+    </nav>
+
+    <!-- 1. Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="reveal">
+                <span class="tag">Digital Engineering & Design</span>
+                <h1>Complex software.<br><span class="text-accent">High-end design.</span><br>Built to scale.</h1>
+                <p style="margin-bottom: 2.5rem;">We engineer robust digital products for ambitious brands and act as the silent technical powerhouse behind growing international agencies.</p>
+                <a href="#contact" class="btn btn-primary">Let's build something</a>
+            </div>
+            <div class="hero-images reveal" style="transition-delay: 0.2s;">
+                <div class="floating-badge">
+                    <span style="font-size: 1.5rem;">⚡️</span>
+                    <div><strong style="display:block; font-size:0.9rem;">Flawless Execution</strong><span style="color:var(--text-gray); font-size:0.8rem;">Design + Code</span></div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Dashboard UI" class="img-main">
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80" alt="Agency Team" class="img-secondary">
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee">
+        <div class="marquee-content">
+            <span>Custom Software Engineering</span> <span class="marquee-star">✦</span>
+            <span>Premium UI/UX Design</span> <span class="marquee-star">✦</span>
+            <span>Agency White-Label Partner</span> <span class="marquee-star">✦</span>
+            <span>Enterprise B2B Solutions</span> <span class="marquee-star">✦</span>
+            <span>Custom Software Engineering</span> <span class="marquee-star">✦</span>
+            <span>Premium UI/UX Design</span> <span class="marquee-star">✦</span>
+            <span>Agency White-Label Partner</span> <span class="marquee-star">✦</span>
+            <span>Enterprise B2B Solutions</span> <span class="marquee-star">✦</span>
+        </div>
+    </div>
+
+    <!-- 2. Authority -->
+    <section class="authority">
+        <div class="container auth-grid">
+            <div class="reveal"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Collaboration" class="auth-img"></div>
+            <div class="reveal">
+                <span class="tag">The Reality Check</span>
+                <h2>The technical depth you need. The design you expect.</h2>
+                <p style="margin-bottom: 1.5rem;">The hardest part of building digital products isn't the code; it’s finding a team that actually understands your vision. Usually, you have to choose between a dev team that builds clunky interfaces, or a design team that doesn't know how to code.</p>
+                <p>We bridge that gap. We keep heavy-lifting software engineering and modern UI/UX design under one roof, so your projects actually launch on time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Capabilities / Services Index -->
+    <section id="services" class="capabilities">
+        <div class="container">
+            <div class="cap-header reveal">
+                <span class="tag">Our Capabilities</span>
+                <h2>End-to-End Digital Solutions</h2>
+                <p>We focus on two core pillars, providing deep technical and creative expertise to solve complex business problems.</p>
+            </div>
+            
+            <!-- Pillar 1: Software Engineering -->
+            <div class="pillar-block reveal">
+                <div class="pillar-title">
+                    <div class="pillar-icon">⚙️</div>
+                    <h3>Software Engineering</h3>
+                </div>
+                
+                <div class="service-list-grid">
+                    <div class="service-category">
+                        <h4>Business Management</h4>
+                        <ul>
+                            <li>ERP Systems</li>
+                            <li>Accounting Software</li>
+                            <li>CRM Systems</li>
+                        </ul>
+                    </div>
+                    <div class="service-category">
+                        <h4>Human Resources</h4>
+                        <ul>
+                            <li>HR & Payroll Management</li>
+                            <li>Employee Attendance Systems</li>
+                            <li>Performance Evaluation Systems</li>
+                        </ul>
+                    </div>
+                    <div class="service-category">
+                        <h4>Sales & Client Engagement</h4>
+                        <ul>
+                            <li>Point of Sale (POS) Systems</li>
+                            <li>Loyalty & Rewards Programs</li>
+                            <li>Client Feedback & Support Tickets</li>
+                        </ul>
+                    </div>
+                    <div class="service-category">
+                        <h4>E-Commerce & Portals</h4>
+                        <ul>
+                            <li>E-Commerce Websites & Apps</li>
+                            <li>Order & Delivery Management</li>
+                            <li>Subscription & Membership Systems</li>
+                        </ul>
+                    </div>
+                    <div class="service-category">
+                        <h4>Data & Collaboration</h4>
+                        <ul>
+                            <li>Business Intelligence Dashboards</li>
+                            <li>Data Collection & Survey Systems</li>
+                            <li>Project & Task Management Tools</li>
+                            <li>Internal Chat & Video Platforms</li>
+                        </ul>
+                    </div>
+                    <div class="service-category">
+                        <h4>Industry-Specific & EdTech</h4>
+                        <ul>
+                            <li>Learning Management Systems (LMS)</li>
+                            <li>Hospital & School Management</li>
+                            <li>Real Estate & Factory Systems</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 2: Multimedia & Design -->
+            <div class="pillar-block reveal" style="transition-delay: 0.2s;">
+                <div class="pillar-title">
+                    <div class="pillar-icon">✨</div>
+                    <h3>Multimedia & UI/UX</h3>
+                </div>
+                
+                <div class="service-list-grid">
+                    <div class="service-category">
+                        <h4>UI/UX Experience</h4>
+                        <ul>
+                            <li>Website UI Design</li>
+                            <li>Mobile App UI Design</li>
+                            <li>Dashboard & SaaS Design</li>
+                            <li>Gaming UI Design</li>
+                        </ul>
+                    </div>
+                    <div class="service-category">
+                        <h4>Digital Storytelling</h4>
+                        <ul>
+                            <li>Motion Graphics</li>
+                            <li>2D & 3D Animation</li>
+                            <li>Raw Footage Editing</li>
+                            <li>Video Production</li>
+                        </ul>
+                    </div>
+                    <div class="service-category">
+                        <h4>Graphic & Brand Identity</h4>
+                        <ul>
+                            <li>Logo Design & Brand Guidelines</li>
+                            <li>Social Media Branding Kits</li>
+                            <li>Packaging Design</li>
+                            <li>Social Media Posters & Thumbnails</li>
+                        </ul>
+                    </div>
+                    <div class="service-category">
+                        <h4>Online Presence & Web</h4>
+                        <ul>
+                            <li>Website & App Development</li>
+                            <li>Website & YouTube SEO</li>
+                            <li>Google Business Profile Setup</li>
+                            <li>Social Media Page Development</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Agency Pitch -->
+    <section style="padding-top: 0;">
+        <div class="container pitch-container reveal">
+            <div class="pitch-grid">
+                <div>
+                    <span class="tag">For Agencies</span>
+                    <h2>Your dedicated digital capacity.</h2>
+                    <p>You win a big contract, but suddenly lack the internal bandwidth to deliver it. That’s where we come in. We act as your silent technical partner. You manage the client; we handle the heavy lifting behind the scenes.</p>
+                </div>
+                
+                <div class="pitch-bullets">
+                    <div class="pitch-item">
+                        <div class="pitch-icon">1</div>
+                        <div>
+                            <h4>Plug & Play</h4>
+                            <p style="font-size: 1rem; margin:0;">We adapt to your workflows, Slack channels, and specific timelines seamlessly.</p>
+                        </div>
+                    </div>
+                    <div class="pitch-item">
+                        <div class="pitch-icon">2</div>
+                        <div>
+                            <h4>No hand-holding required</h4>
+                            <p style="font-size: 1rem; margin:0;">Just hand us the brief or the problem, and our team will run with it.</p>
+                        </div>
+                    </div>
+                    <div class="pitch-item">
+                        <div class="pitch-icon">3</div>
+                        <div>
+                            <h4>Your standards, our execution</h4>
+                            <p style="font-size: 1rem; margin:0;">We deliver clean code and pixel-perfect design that elevates your agency's reputation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Footer CTA -->
+    <footer id="contact" class="footer">
+        <div class="container reveal">
+            <h2>Ready to scale?</h2>
+            <p>Whether you need custom software or a reliable execution partner for your agency.</p>
+            <a href="mailto:info@cyberneticsitbd.com" class="btn btn-primary">Book a quick chat</a>
+            
+            <div style="margin-top: 5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; display: flex; justify-content: center; gap: 2rem; color: #A1A1AA; font-size: 0.9rem;">
+                <span>info@cyberneticsitbd.com</span>
+                <span>+88016 222 56 937</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.reveal').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
